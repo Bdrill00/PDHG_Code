@@ -42,7 +42,7 @@ new_mat_dict = preconditioner(K, mat_dict)
 
 history = {}
 Lag, xv, lambda_, mew, stuff_change, count_ = pdhg_fun_2(
-    mat_dict,
+    new_mat_dict,
     nsteps=10000,
     history=history,
 )
