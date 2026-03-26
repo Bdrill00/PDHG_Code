@@ -40,16 +40,15 @@ def init_4_bus():
     temp_mat = powerflow(num_nodes, variables, phases, positions)
     A_mat = jnp.vstack((init_vs,temp_mat))
     b_vec = jnp.vstack([bees,jnp.zeros((A_mat.shape[0]-6,1))])
-    np.savetxt("/home/bdrillin/Research/Code/PDHG_Files/matrix.txt",
+    np.savetxt("./matrix.txt",
             np.asarray(temp_mat),
             fmt="%.6f")
     all_upper, all_lower = upper_lower(len(variables), positions)
     print(positions['Mc_Vars'])
     pos = positions['Mc_Vars'][0]+17
     e_x = jnp.zeros((A_mat.shape[1],1)).at[pos].set(1)
-#     prob_model= {'A': A_mat, 'Ahat': MC_mat, 'b': b_vec, 'bhat': b_mc, 'uppers': all_upper, 'lowers': all_lower, 'Objective': e_x}
-    
-    prob_model = practice_prob()
+    prob_model= {'A': A_mat, 'Ahat': MC_mat, 'b': b_vec, 'bhat': b_mc, 'uppers': all_upper, 'lowers': all_lower, 'Objective': e_x}
+    # prob_model = practice_prob()
     # cond_a = float(jnp.linalg.cond(prob_model['A']))
     # cond_g = float(jnp.linalg.cond(prob_model['Ahat']))
     # print(f"cond(A): {cond_a:.6e}")

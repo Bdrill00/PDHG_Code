@@ -8,10 +8,14 @@ import jax
 jax.config.update("jax_enable_x64", True)
 import jax.numpy as jnp
 
-SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+import pyomo.environ as pyo
+
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__name__))
 PLOTS_DIR = os.path.join(SCRIPT_DIR, "Plots")
 if SCRIPT_DIR not in sys.path:
     sys.path.insert(0, SCRIPT_DIR)
+    
+sys.path.insert(0, SCRIPT_DIR+"/PDHG_Files")
 
 from Scripts.pdhg_func import *
 from Scripts.pdhg_func_2 import *
@@ -26,7 +30,7 @@ from Classes.Loads import Load
 from Classes.Voltage_Sources import Generator
 from Classes.Lines import Line
 from Classes.Transformers import Transformer
-
+    
 (
     mat_dict,
     dict_4_bus,
@@ -37,8 +41,17 @@ from Classes.Transformers import Transformer
     phases
 ) = init_4_bus()
 
+# next
 K = jnp.vstack([mat_dict['A'], mat_dict['Ahat']])
 new_mat_dict = preconditioner(K, mat_dict)
+
+c  = np.array(new_mat_dict['Objective'])
+A  = np.array(new_mat_dict['A'])
+b  = np.array(new_mat_dict['b'])
+C  = np.array(new_mat_dict['Ahat'])
+d  = np.array(new_mat_dict['bhat'])
+xl = np.array(new_mat_dict['lowers'])
+xu = np.array(new_mat_dict['uppers'])
 
 history = {}
 Lag, xv, lambda_, mew, stuff_change, count_ = pdhg_fun_2(

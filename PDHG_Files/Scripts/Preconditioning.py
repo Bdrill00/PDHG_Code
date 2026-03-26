@@ -27,10 +27,10 @@ def preconditioner(K, mat_dict):
     Ahat = K_hat[mat_dict['A'].shape[0]:, :]
     cond_a = float(jnp.linalg.cond(A))
     cond_g = float(jnp.linalg.cond(Ahat))
-    print(f"cond(A) after preconditioning: {cond_a:.6e}")
-    print(f"det(A) after preconditioning: {float(jnp.linalg.det(A)):.6e}")
-    print(f"cond(G) after preconditioning: {cond_g:.6e}")
-    print(f"det(G) after preconditioning: {float(jnp.linalg.det(Ahat)):.6e}")
+    #print(f"cond(A) after preconditioning: {cond_a:.6e}")
+    #print(f"det(A) after preconditioning: {float(jnp.linalg.det(A)):.6e}")
+    #print(f"cond(G) after preconditioning: {cond_g:.6e}")
+    #print(f"det(G) after preconditioning: {float(jnp.linalg.det(Ahat)):.6e}")
 
     
     c_hat = D2.T @ c
