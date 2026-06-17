@@ -1,0 +1,7 @@
+{
+  "timestamp": "20260513_114843",
+  "run_parallel_pdhg": true,
+  "n_its_single": 70000,
+  "n_vars": 54,
+  "notes": "PDHG outputs and tightened bounds for downstream scripts"
+}

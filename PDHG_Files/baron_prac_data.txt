@@ -1,0 +1,58 @@
+Solver command line: []
+
+Read LP format model from file /tmp/tmpv3yzpwt7.pyomo.lp
+Reading time = 0.00 seconds
+x1: 42 rows, 51 columns, 366 nonzeros
+Set parameter NonConvex to value 2
+Gurobi Optimizer version 13.0.2 build v13.0.2rc1 (linux64 - "Ubuntu 22.04.5 LTS")
+
+CPU model: AMD Ryzen 7 5825U with Radeon Graphics, instruction set [SSE2|AVX|AVX2]
+Thread count: 8 physical cores, 16 logical processors, using up to 16 threads
+
+Non-default parameters:
+NonConvex  2
+
+Optimize a model with 42 rows, 51 columns and 366 nonzeros (Min)
+Model fingerprint: 0x67e7efb6
+Model has 3 linear objective coefficients
+Model has 9 quadratic constraints
+Coefficient statistics:
+  Matrix range     [2e-01, 8e+00]
+  QMatrix range    [1e+00, 1e+00]
+  QLMatrix range   [1e+00, 2e+06]
+  Objective range  [1e+00, 1e+00]
+  Bounds range     [1e+00, 2e+07]
+  RHS range        [4e+03, 7e+03]
+
+Presolve removed 12 rows and 12 columns
+
+Continuous model is non-convex -- solving as a MIP
+
+
+Presolve removed 18 rows and 18 columns
+Presolve time: 0.00s
+Presolved: 69 rows, 40 columns, 359 nonzeros
+Presolved model has 12 bilinear constraint(s)
+Variable types: 40 continuous, 0 integer (0 binary)
+
+Root relaxation: objective -3.953168e+03, 56 iterations, 0.00 seconds (0.00 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0 -3953.1681    0   11          - -3953.1681      -     -    0s
+     0     0 -3767.5300    0   11          - -3767.5300      -     -    0s
+     0     0 -3763.1511    0   11          - -3763.1511      -     -    0s
+     0     0 -3763.1504    0   10          - -3763.1504      -     -    0s
+     0     0 -3762.5767    0   11          - -3762.5767      -     -    0s
+     0     2 -3762.5767    0   11          - -3762.5767      -     -    0s
+H    4     4                     -13.9559352 -3010.6867      -   8.5    0s
+
+Explored 6038 nodes (12172 simplex iterations) in 1.40 seconds (0.66 work units)
+Thread count was 16 (of 16 available processors)
+
+Solution count 1: -13.9559 
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective -1.395593517313e+01, best bound -1.395731924354e+01, gap 0.0099%
+

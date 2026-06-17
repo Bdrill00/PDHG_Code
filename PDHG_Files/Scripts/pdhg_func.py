@@ -14,7 +14,6 @@ def pdhg_step(ii, step):
     x_var_new = x_var - gains[0] * (e
                                     + 2*amp[0]*A_mat.T@(A_mat@x_var-b)+ 2*amp[1]*Ahat.T@(Ahat@x_var-bhat)
                                     + A_mat.T @ lam + Ahat.T @ mew + mu1 - mu2)
-  
     x_var_new = jnp.maximum(low_, x_var_new)
     x_var_new = jnp.minimum(x_var_new, high_)
 

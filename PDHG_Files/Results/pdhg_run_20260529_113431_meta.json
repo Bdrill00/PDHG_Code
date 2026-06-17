@@ -1,0 +1,14 @@
+{
+  "timestamp": "20260529_113431",
+  "run_parallel_pdhg": true,
+  "n_its_single": 70000,
+  "n_vars": 54,
+  "n_tightened": 54,
+  "n_unchanged": 0,
+  "n_widened": 0,
+  "total_width_before": 829506070432.0397,
+  "total_width_after": 164152957287.57288,
+  "total_width_reduction": 665353113144.4667,
+  "pct_total_width_reduction": 80.21075877093031,
+  "notes": "PDHG outputs and tightened bounds for downstream scripts"
+}
