@@ -204,7 +204,6 @@ for var_name in var_order:
         ),
     )
 
-
 #This is for our transformer selection portion of the problem:
 #aj represents the rating of transformer j with sj being 1 when its selected and 0 when not selected
 aj = [6000000, 7000000, 8000000, 9000000, 10000000]
@@ -215,8 +214,8 @@ model.sj = Var(range(sizeSj), within = pyo.Binary)
 #is to solve the OPF with an additional transformer selection
 #In rewriting this code, the first thing I would like to try is to linearize the OPF with McCormick
 #From there I will add in the transformer selection and see what happens
-
-model.obj = Objective(expr = sum(model.z2[i] for i in model.n), sense = minimize)  # dummy objective to minimize z1 (load current component) as a proxy for losses
+objjj = sum(model.z2[i] for i in model.n)
+model.obj = Objective(expr = 1, sense = minimize)  # dummy objective to minimize z1 (load current component) as a proxy for losses
 #For Pyomo, we want to define our functions and then call them to be modeled
 #In looking at it now, some of the functions could be removed and iteratively created if we were to desire to do more with this
 
@@ -230,10 +229,10 @@ model.obj = Objective(expr = sum(model.z2[i] for i in model.n), sense = minimize
 # The slack current Islack is the current injected by the source generator.
 # Real: Islackr = sum_j Gl12[i,j]*(V1r[j]-V2r[j]) - Bl12[i,j]*(V1i[j]-V2i[j])
 def equality_constraint1(model, i):
-    return -model.Islackr[i] + sum(Gl12[i,j]*(model.V1r[j]-model.V2r[j]) for j in range(n)) - sum(Bl12[i,j]*(model.V1i[j]-model.V2i[j]) for j in range(n))==0
+    return model.Islackr[i] + sum(Gl12[i,j]*(model.V1r[j]-model.V2r[j]) for j in range(n)) - sum(Bl12[i,j]*(model.V1i[j]-model.V2i[j]) for j in range(n))==0
 # Imaginary: Islacki = sum_j Gl12[i,j]*(V1i[j]-V2i[j]) + Bl12[i,j]*(V1r[j]-V2r[j])
 def equality_constraint2(model, i):
-    return -model.Islacki[i] + sum(Gl12[i,j]*(model.V1i[j]-model.V2i[j]) for j in range(n)) + sum(Bl12[i,j]*(model.V1r[j]-model.V2r[j]) for j in range(n))==0
+    return model.Islacki[i] + sum(Gl12[i,j]*(model.V1i[j]-model.V2i[j]) for j in range(n)) + sum(Bl12[i,j]*(model.V1r[j]-model.V2r[j]) for j in range(n))==0
 
 # Constraints 3-4: Fix bus 1 voltage to the known source voltage (slack bus)
 def equality_constraint3(model, i):
@@ -253,18 +252,18 @@ def equality_constraint6(model, i):
 # The secondary current I2x is scaled up from primary current Ix by the turns ratio.
 # I2x = nt * Ix  (conservation of power through ideal transformer)
 def equality_constraint7(model, i):
-    return nt*model.Ixr[i] - model.I2xr[i] == 0
+    return nt*model.Ixr[i] + model.I2xr[i] == 0
 def equality_constraint8(model, i):
-    return nt*model.Ixi[i] - model.I2xi[i] == 0
+    return nt*model.Ixi[i] + model.I2xi[i] == 0
 
 # Constraints 9-10: Transformer series impedance (voltage drop across leakage reactance)
 # The secondary current I2x equals the admittance of the transformer times the voltage
 # drop from the referred primary voltage (V2/nt) to the secondary terminal (V3).
 # Real: I2xr = sum_j Gtr*(V2r/nt - V3r) - Bti*(V2i/nt - V3i)
 def equality_constraint9(model, i):
-    return -model.I2xr[i] + sum(Gtr[i,j]*((1/nt)*model.V2r[j]-model.V3r[j]) for j in range(n)) - sum(Bti[i,j]*((1/nt)*model.V2i[j]-model.V3i[j]) for j in range(n))==0
+    return model.I2xr[i] + sum(Gtr[i,j]*((1/nt)*model.V2r[j]-model.V3r[j]) for j in range(n)) - sum(Bti[i,j]*((1/nt)*model.V2i[j]-model.V3i[j]) for j in range(n))==0
 def equality_constraint10(model, i):
-    return -model.I2xi[i] + sum(Gtr[i,j]*((1/nt)*model.V2i[j]-model.V3i[j]) for j in range(n)) + sum(Bti[i,j]*((1/nt)*model.V2r[j]-model.V3r[j]) for j in range(n))==0
+    return model.I2xi[i] + sum(Gtr[i,j]*((1/nt)*model.V2i[j]-model.V3i[j]) for j in range(n)) + sum(Bti[i,j]*((1/nt)*model.V2r[j]-model.V3r[j]) for j in range(n))==0
 
 # Constraints 11-12: KCL at bus 3 (secondary side of transformer, primary side of line 3-4)
 # Current from transformer secondary + current into line 3-4 = 0 (no shunt load at bus 3)
@@ -325,8 +324,11 @@ solver.options['NonConvex'] = 2
 
 #Output results from solver as a file
 solver_logfile = "baron_prac_data.txt"
-result = solver.solve(model, tee=True, logfile=solver_logfile, keepfiles = True)  # 'tee=True' will display solver output in the terminal
-
+# result = solver.solve(model, tee=True, logfile=solver_logfile, keepfiles = True)  # 'tee=True' will display solver output in the terminal
+# for c in model.component_objects(pyo.Constraint, active=True):
+#     print(f"\n===== {c.name} =====")
+#     for idx in c:
+#         print(f"{idx}: {c[idx].expr}")
 def _parse_gurobi_times(log_path):
     """Extract root-relaxation and total solve times from a Gurobi log file."""
     root_time = None

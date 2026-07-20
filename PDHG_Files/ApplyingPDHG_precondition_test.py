@@ -219,18 +219,12 @@ def run_parallel_pdhg(c2, A2, C2, b2, d2, xl2, xu2, alpha, batch_size=None, n_it
     print("Batched x shape:", x_b.shape)
     return (x_b,)
 
-# solve with IPOPT for comparison:
-# obj = solve_lp(c, c0, A, b, C, d, xl, xu)
-
 
 # precondition the problem
 c2, c0, A2, b2, C2, d2, xl2, xu2, alpha = preconditioner(c, c0, A, b, C, d, g, h, xl, xu)
 
 obj2, xsol = solve_lp(c2, c0, A2, b2, C2, d2, xl2, xu2)
 # get back the original objective value by dividing by the scaling factor alpha
-print(obj2/alpha)
-print(" You are here")
-
 
 pdhg = PDHG(c2, A2, C2, b2, d2, xl2, xu2, c0, alpha)
 # # now, test pdhg
